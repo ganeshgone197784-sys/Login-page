@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GG Coder Site</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #0f0c29, #302b53, #242430);
+            color: white;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            flex-direction: column;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Buttons */
+        .btn {
+            margin: 10px;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(45deg, #7f00ff, #e100ff);
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px #ae00ff;
+        }
+
+        /* Glass Form */
+        .form-box {
+            padding: 30px;
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            width: 300px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        input:focus {
+            box-shadow: 0 0 10px #ae00ff;
+        }
+
+        /* Dashboard */
+        #dashboard {
+            height: 100vh;
+            width: 100%;
+            padding: 20px;
+        }
+
+        .desktop {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 30px;
+            padding-top: 50px;
+        }
+
+        .icon {
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .icon i {
+            font-size: 35px;
+        }
+
+        .icon:hover {
+            transform: scale(1.2);
+            text-shadow: 0 0 15px #00ccff;
+        }
+
+        /* Taskbar */
+        .taskbar {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="landing" class="container">
+        <h1>Welcome to GG Coder Site</h1>
+        <div>
+            <button class="btn" onclick="showPage('login')">Login</button>
+            <button class="btn" onclick="showPage('signup')">Signup</button>
+        </div>
+    </div>
+
+    <div id="signup" class="container hidden">
+        <div class="form-box">
+            <h2>Signup</h2>
+            <input type="text" id="suUser" placeholder="Username">
+            <input type="email" id="suEmail" placeholder="Email">
+            <input type="password" id="suPass" placeholder="Password">
+            <button class="btn" onclick="signup()">Signup</button>
+            <p style="font-size:12px; cursor:pointer;" onclick="showPage('login')">
+                Already have an account? Login
+            </p>
+        </div>
+    </div>
+
+    <div id="login" class="container hidden">
+        <div class="form-box">
+            <h2>Login</h2>
+            <input type="text" id="liUser" placeholder="Username or Email">
+            <input type="password" id="liPass" placeholder="Password">
+            <p style="font-size: 12px; cursor:pointer;" onclick="showPage('forgot')">
+                Forgot Password?
+            </p>
+            <button class="btn" onclick="login()">Login</button>
+        </div>
+    </div>
+
+    <div id="forgot" class="container hidden">
+        <div class="form-box">
+            <h2>Reset Password</h2>
+            <input type="email" id="fpEmail" placeholder="Enter your Email">
+            <input type="password" id="fpNewPass" placeholder="New Password">
+            <button class="btn" onclick="resetPassword()">Reset Password</button>
+            <p style="font-size: 12px; cursor:pointer;" onclick="showPage('login')">
+                Back to Login
+            </p>
+        </div>
+    </div>
+
+    <div id="dashboard" class="hidden">
+        <h2 id="welcomeUser" style="padding: 20px 0 0 20px;"></h2>
+        <div class="desktop">
+            <div class="icon" onclick="openApp('https://google.com')">
+                <i class="fab fa-chrome"></i>
+                <p>Chrome</p>
+            </div>
+            <div class="icon" onclick="openApp('https://instagram.com')">
+                <i class="fab fa-instagram"></i>
+                <p>Instagram</p>
+            </div>
+            <div class="icon" onclick="openApp('https://github.com')">
+                <i class="fab fa-github"></i>
+                <p>GitHub</p>
+            </div>
+            <div class="icon" onclick="openApp('https://youtube.com')">
+                <i class="fab fa-youtube"></i>
+                <p>YouTube</p>
+            </div>
+            <div class="icon" onclick="openApp('https://canva.com')">
+              <i class="fab fa-canva"></i>
+              <p>canva</p>
+            </div>
+        </div>
+
+        <div class="taskbar">
+            <span id="taskUser"></span>
+            <button class="btn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <script>
+        function showPage(page) {
+            // Hide all main containers
+            document.querySelectorAll('body > div').forEach(div => div.classList.add("hidden"));
+            // Show the selected page
+            document.getElementById(page).classList.remove('hidden');
+        }
+
+        // Signup Logic
+        function signup() {
+            let user = document.getElementById("suUser").value;
+            let email = document.getElementById("suEmail").value;
+            let pass = document.getElementById("suPass").value;
+
+            if (!user || !email || !pass) {
+                alert("Fill all fields");
+                return;
+            }
+
+            localStorage.setItem("user", JSON.stringify({user, email, pass}));
+            alert("Signup successful!");
+            showPage('login');
+        }
+
+        // Login Logic
+        function login() {
+            let input = document.getElementById("liUser").value;
+            let pass = document.getElementById("liPass").value;
+
+            let data = JSON.parse(localStorage.getItem("user"));
+
+            if (!data) {
+                alert("No account Found!");
+                return;
+            }
+
+            if ((input === data.user || input === data.email) && pass === data.pass) {
+                localStorage.setItem("loggedIn", "true");
+                loadDashboard();
+            } else {
+                alert("Invalid credentials");
+            }
+        }
+
+        // Reset Password Logic
+        function resetPassword() {
+            let email = document.getElementById("fpEmail").value;
+            let newPass = document.getElementById("fpNewPass").value;
+            let data = JSON.parse(localStorage.getItem("user"));
+
+            if (!data || email !== data.email) {
+                alert("No Account Found with this email!");
+                return;
+            }
+
+            data.pass = newPass;
+            localStorage.setItem("user", JSON.stringify(data));
+            alert("Password reset successfully!");
+            showPage('login');
+        }
+
+        function loadDashboard() {
+            let data = JSON.parse(localStorage.getItem("user"));
+            document.getElementById("welcomeUser").innerText = "Welcome, " + data.user;
+            document.getElementById("taskUser").innerText = data.user;
+            showPage('dashboard');
+        }
+
+        function openApp(url) {
+            window.open(url, "_blank");
+        }
+
+        function logout() {
+            localStorage.removeItem("loggedIn");
+            showPage('landing');
+        }
+
+        // Check if already logged in on load
+        window.onload = function() {
+            if (localStorage.getItem("loggedIn") === "true") {
+                loadDashboard();
+            }
+        };
+    </script>
+</body>
+</html>
